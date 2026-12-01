@@ -1,0 +1,105 @@
+LAB 8
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab-5</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; display: flex; justify-content: center; }
+    
+    .container { width: 100%; max-width: 800px; }
+    .box { display: flex; gap: 20px; align-items: flex-start; }
+    .form-box { width: 30%; }
+    .table-box { width: 70%; }
+
+    input, button { display: block; width: 100%; margin-bottom: 10px; padding: 10px; box-sizing: border-box; }
+    
+    table { width: 100%; border-collapse: collapse; }
+    th, td { 
+      border: 1px solid black; 
+      padding: 12px 10px; 
+      text-align: center; 
+      font-size: 16px; 
+    }
+    th { background-color: #f0f0f0; }
+    
+    .delete-btn { 
+      width: auto; 
+      display: inline-block; 
+      padding: 4px 12px; 
+      margin: 0;
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Хэрэглэгчийн бүртгэл</h2>
+
+    <div class="box">
+      <div class="form-box">
+        <input type="text" id="lastName" placeholder="Овог...">
+        <input type="text" id="firstName" placeholder="Нэр...">
+        <input type="number" id="age" placeholder="Нас...">
+        <button id="addBtn">Бүртгэх</button>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Овог</th>
+              <th>Нэр</th>
+              <th>Нас</th>
+              <th>Үйлдэл</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const addBtn = document.getElementById("addBtn");
+    const list = document.getElementById("list");
+    let count = 0;
+
+    addBtn.onclick = function () {
+      const lastName = document.getElementById("lastName").value;
+      const firstName = document.getElementById("firstName").value;
+      const age = document.getElementById("age").value;
+
+      if (!lastName || !firstName || !age) return alert("Бүрэн бөгөлнө үү!");
+
+      count++;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${count}</td>
+        <td>${lastName.toUpperCase()}</td>
+        <td>${firstName.toUpperCase()}</td>
+        <td>${age}</td>
+        <td>
+          <button class="delete-btn" onclick="this.closest('tr').remove()">X</button>
+        </td>
+      `;
+
+      list.appendChild(tr);
+
+      document.getElementById("lastName").value = "";
+      document.getElementById("firstName").value = "";
+      document.getElementById("age").value = "";
+    };
+  </script>
+
+</body>
+</html>
